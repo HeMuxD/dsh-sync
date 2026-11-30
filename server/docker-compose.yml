@@ -1,0 +1,29 @@
+# Run with:  docker compose up -d
+#
+# The volume holds every repository; back it up, and do not put it on a network
+# filesystem whose rename() is not atomic (NFSv3 is the usual offender).
+
+services:
+  dsh-sync:
+    build: .
+    image: dsh-sync-server:0.1.0
+    container_name: dsh-sync
+    restart: unless-stopped
+    ports:
+      # Bind loopback and let a reverse proxy publish it. Change to "8787:8787"
+      # only when nothing in front terminates TLS.
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - dsh-sync-data:/data
+    environment:
+      # The container user is uid 10001; keep the mount writable by it.
+      - TZ=UTC
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8787/v1/health', timeout=3).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  dsh-sync-data:

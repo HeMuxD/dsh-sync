@@ -1,0 +1,40 @@
+# Example deployment configuration.
+#
+#   dsh-sync-server --config /etc/dsh-sync/config.toml serve
+#
+# Every key has a default, so a config file only records what differs.
+
+[server]
+# Bind a concrete address. 0.0.0.0 is allowed (unlike the DSH web server) because
+# a container needs it; put TLS and a reverse proxy in front.
+host = "0.0.0.0"
+port = 8787
+
+# The URL clients should use. Set this when a proxy terminates TLS, otherwise
+# the server advertises its own bind address, which is usually wrong behind one.
+public_url = "https://sync.example.com"
+
+# Serve HTTPS directly instead of behind a proxy. Relative paths resolve against
+# this file's directory.
+# tls_cert = "certs/fullchain.pem"
+# tls_key  = "certs/privkey.pem"
+
+# How long a push lease survives without a renewal. A client renews every ~30s.
+lease_seconds = 120
+
+[storage]
+# Everything lives under this directory. Back it up as a unit.
+data_dir = "/var/lib/dsh-sync"
+
+# Largest accepted object. The DSH client chunks above 256 KiB, so a real object
+# is never larger than that; raise it only for an unusual client.
+max_object_bytes = 1048576
+
+# Advisory per-repository quota in bytes; 0 disables. Not enforced yet -- it is
+# read by `gc` and future retention work.
+default_quota_bytes = 0
+
+[logging]
+# Request lines are useful in a trial and noisy in production; a reverse proxy
+# usually logs them already.
+request_log = true

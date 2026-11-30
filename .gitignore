@@ -1,0 +1,13 @@
+# Runtime data: tokens are credentials, repositories are the store itself.
+/data/
+*.pyc
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db

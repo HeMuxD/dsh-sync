@@ -1,0 +1,16 @@
+# Normalise line endings in the repository itself.
+#
+# The working copy is on Windows with core.autocrlf=true, so without this the
+# Docker build would receive CRLF in files that a Linux container reads as
+# scripts or config. Everything is text except nothing here; the object store
+# lives outside the repository.
+* text=auto eol=lf
+
+# Files a toolchain parses byte-for-byte keep LF even on checkout.
+*.py      text eol=lf
+*.toml    text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.sh      text eol=lf
+Dockerfile text eol=lf
+*.md      text eol=lf

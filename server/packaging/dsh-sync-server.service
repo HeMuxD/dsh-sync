@@ -1,0 +1,26 @@
+[Unit]
+Description=dsh-sync server (content-addressed snapshot store for DSH workspaces)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dshsync
+Group=dshsync
+WorkingDirectory=/var/lib/dsh-sync
+ExecStart=/opt/dsh-sync/bin/dsh-sync-server --config /etc/dsh-sync/config.toml serve
+Restart=on-failure
+RestartSec=5s
+
+# The data directory is the only thing this process may write.
+ReadWritePaths=/var/lib/dsh-sync
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+# Python needs no capabilities once the port is unprivileged.
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

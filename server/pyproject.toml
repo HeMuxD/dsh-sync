@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-sync-server"
+version = "0.1.0"
+description = "Content-addressed snapshot store for DSH workspaces"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+# The server is deliberately dependency-free: the only imports are the standard
+# library. That keeps the image small, the supply chain empty, and a deployment
+# workable on a machine with no network.
+
+[project.optional-dependencies]
+dev = []
+
+[project.scripts]
+dsh-sync-server = "dsh_sync_server.cli:main"
+
+[tool.setuptools]
+packages = ["dsh_sync_server"]
